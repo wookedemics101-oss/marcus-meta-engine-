@@ -16,7 +16,7 @@ class MockDispatcher:
     def __init__(self, receipt=None):
         self.calls = []
         self.close_calls = 0
-        self.receipt = receipt if receipt is not None else {"status": "SENT", "receiver_acknowledged": False}
+        self.receipt = receipt
     def transmit_to_reaper(self, result):
         self.calls.append(result)
         return self.receipt

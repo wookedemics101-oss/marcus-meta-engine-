@@ -96,8 +96,8 @@ class CorrectedOrchestratorTests(unittest.TestCase):
 
     def test_lineage_validation_catches_duplicates_dangling_bad_digest_and_cycle(self):
         logger = HermesLineageLogger()
-        a, _ = logger.add_node("IZORA", "TELEMETRY_ENVELOPE", {"x": 1})
-        b, _ = logger.add_node("EDMONIA", "SONIFICATION_STREAM", {"y": 2})
+        a = logger.add_node("IZORA", "TELEMETRY_ENVELOPE", {"x": 1})
+        b = logger.add_node("EDMONIA", "SONIFICATION_STREAM", {"y": 2})
         logger.add_edge(a, b, "forward")
         graph = logger.export_graph()
         graph["edges"].append({
